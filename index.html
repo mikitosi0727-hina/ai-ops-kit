@@ -3,149 +3,408 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>運用監視・一次対応 時短パック（Word＋Excel）</title>
+  <title>運用監視・一次対応 時短パック（Word＋Excel）｜OpsTemplate Lab</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      background-color: #f4f6f9;
-      color: #1f2937;
-      line-height: 1.7;
-      margin: 0;
-      padding: 40px 16px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .card {
+
+    /* ヘッダー */
+    .header {
       background: #ffffff;
-      padding: 40px 32px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .header-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid #bfdbfe;
+      background: var(--primary-bg);
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .header-cta:hover { background: #dbeafe; }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 72px 20px 64px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
     }
     .badge {
       display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 4px 12px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
     }
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.4;
-      color: #0f172a;
-      margin: 0 0 16px 0;
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
       font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
     }
-    .lead {
-      color: #4b5563;
-      font-size: 0.98rem;
-      margin-bottom: 28px;
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
     }
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      border-left: 4px solid #2563eb;
-      padding-left: 10px;
-      margin: 28px 0 14px 0;
-    }
-    .item-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-    .item-title {
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 4px;
-      font-size: 0.95rem;
-    }
-    .item-desc {
-      font-size: 0.88rem;
-      color: #475569;
-      margin: 0;
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
     .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 16px 20px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 8px;
       font-weight: 700;
       text-decoration: none;
-      font-size: 1rem;
-      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      font-size: 0.98rem;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s;
     }
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-    .btn-free {
-      background: #ffffff;
-      color: #1f2937;
-      border: 2px solid #cbd5e1;
-      margin: 28px 0 12px 0;
-    }
-    .btn-free:hover {
-      background: #f8fafc;
-    }
-    .btn-buy {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: #2563eb;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      margin-bottom: 8px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
     }
-    .note-text {
-      text-align: center;
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline-light {
+      background: transparent;
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.08); }
+    .hero-note {
       font-size: 0.78rem;
-      color: #64748b;
-      margin-top: 8px;
+      color: #94a3b8;
+      margin-top: 14px;
+    }
+
+    /* 共通セクション */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* 悩みボックス */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .pain-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .pain-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fef2f2;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .pain-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .pain-card p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* 収録内容 */
+    .bg-white-band {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    .file-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .tag-word { background: #dbeafe; color: #1e40af; }
+    .tag-excel { background: #dcfce7; color: #166534; }
+    .product-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .product-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+    .check-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+    .check-list li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    /* おすすめ・対象外 */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .fit-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .fit-box h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fit-box ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    .fit-box li { margin-bottom: 6px; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* 下部CTA */
+    .bottom-cta {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 44px 28px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .bottom-cta h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .bottom-cta p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    /* 制作者・フッター */
+    .author-box {
+      max-width: 720px;
+      margin: 40px auto 0;
+      padding: 20px 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+    .author-box strong {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 4px;
     }
     .footer {
       text-align: center;
       font-size: 0.8rem;
-      color: #94a3b8;
-      margin-top: 24px;
+      color: var(--text-muted);
+      padding: 32px 20px 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      background: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 52px 16px 48px; }
+      .btn { width: 100%; }
+      .section { padding: 40px 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <span class="badge">現場で即戦力｜運用監視・情シス向け</span>
-      <h1>【コピペで即戦力】<br>運用監視・一次対応 時短パック</h1>
-      <p class="lead">
-        深夜や急な監視アラートが鳴った瞬間でも、落ち着いて初動調査と報告ができるよう、実務で使いやすい<strong>Word＋Excelの2点セット</strong>にまとめました。
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo"><span class="logo-dot"></span>OpsTemplate Lab</div>
+      <a href="https://note.com/mute_walrus6040/n/n8afaec1ea404" class="header-cta">完全版パック（¥500）</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">運用監視・情シス・インフラ初動対応</span>
+      <h1>深夜アラートでも焦らない。<br>現場で即戦力の一次対応パック</h1>
+      <p>
+        アラートが鳴った瞬間に「何から確認し、どう報告すればいいか」で迷う時間をゼロにする、実務向けWordテンプレート＋Excelチェックリストの2点セットです。
       </p>
-
-      <div class="section-title">収録内容（2点セット）</div>
-
-      <div class="item-box">
-        <div class="item-title">📄 障害一次報告テンプレート（Word）</div>
-        <p class="item-desc">発生日時・対象・事象・影響範囲・次のアクションの空欄を埋めるだけで、そのままチャットやメールで送れる報告フォーマット。</p>
+      <div class="hero-buttons">
+        <a href="https://note.com/mute_walrus6040/n/n8afaec1ea404" class="btn btn-primary">🚀 完全版パックを購入する（¥500）</a>
+        <a href="ここにnote無料記事のURLを貼る" class="btn btn-outline-light">📖 まず無料記事を読む（一次報告5項目）</a>
       </div>
+      <p class="hero-note">※ noteの公式決済ページへ移動します。購入後すぐにダウンロード可能です。</p>
+    </div>
+  </section>
 
-      <div class="item-box">
-        <div class="item-title">📊 アラート調査・一次対応チェックリスト（Excel）</div>
-        <p class="item-desc">初動の確認漏れやエスカレーションミスを防ぐためのチェック表。現場に合わせて自由にカスタマイズ可能です。</p>
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label">Problem</span>
+      <h2>こんな「初動の悩み」ありませんか？</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-num">CASE 01</span>
+        <h3>一次報告の文章がまとまらない</h3>
+        <p>アラート文面を見ながらゼロから文章を考えるため、報告までに時間がかかり、内容の抜け漏れが不安になる。</p>
       </div>
-
-      <a href="https://note.com/mute_walrus6040/n/nec5ff86cfe46?app_launch=false" class="btn btn-free">📖 まずは無料記事を読む（一次報告5項目）</a>
-      <a href="https://note.com/mute_walrus6040/n/n8afaec1ea404" class="btn btn-buy">🚀 完全版パック（Word＋Excel）を購入する（¥500）</a>
-      <p class="note-text">※ noteの決済ページへ移動します。購入後すぐダウンロード可能です。</p>
+      <div class="pain-card">
+        <span class="pain-num">CASE 02</span>
+        <h3>確認手順が頭から抜けてしまう</h3>
+        <p>深夜や急な障害対応では冷静に判断しづらく、エスカレーション後に「あれは確認した？」と聞き返される。</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-num">CASE 03</span>
+        <h3>自分で型を作る時間がない</h3>
+        <p>業務の合間にWordやExcelのひな形を整えようと思っても、日々の対応に追われて結局後回しになっている。</p>
+      </div>
     </div>
+  </section>
 
-    <div class="footer">
-      <p>System Status: Monitored 24/7 ｜ © 2026 OpsTemplate Lab</p>
-    </div>
-  </div>
-</body>
-</html>
+  <div class="bg-white-band">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Contents</span>
